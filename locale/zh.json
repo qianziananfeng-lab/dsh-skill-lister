@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "技能清单",
+    "description": "提供 /skills 命令列出已安装的全部 skill，/skills <名称> 查看单个 skill 详情。"
+  }
+}

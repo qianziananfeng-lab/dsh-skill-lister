@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Skill lister">
+  <rect x="3" y="5" width="58" height="54" rx="12" fill="#e4edff" stroke="#c2d4f8" stroke-width="1.5"/>
+  <rect x="12" y="16" width="26" height="4" rx="2" fill="#2f5fe0"/>
+  <rect x="12" y="26" width="20" height="4" rx="2" fill="#8faef0"/>
+  <rect x="12" y="36" width="23" height="4" rx="2" fill="#8faef0"/>
+  <rect x="12" y="46" width="14" height="4" rx="2" fill="#bed2f7"/>
+  <circle cx="45" cy="38" r="10.5" fill="#ffffff" stroke="#2f5fe0" stroke-width="3"/>
+  <line x1="52.5" y1="45.5" x2="58.5" y2="51.5" stroke="#2f5fe0" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

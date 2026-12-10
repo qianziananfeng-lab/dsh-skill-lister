@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skill lister",
+    "description": "Adds /skills to list every installed skill and /skills <name> to inspect one."
+  }
+}
