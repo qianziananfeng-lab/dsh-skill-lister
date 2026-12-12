@@ -37,6 +37,10 @@ const ctx = {
   },
   webServer: { register(route) { captured.route = route; return () => {} } },
   agents: { roots: () => [{ id: 'root-agent' }], list: () => [{ id: 'sub-agent' }] },
+  connection: {
+    // 默认放行；测试里可切换成拒绝
+    requestRejection: () => undefined,
+  },
 }
 
 const assert = (cond, msg) => console.log(cond ? `  ok  ${msg}` : `  FAIL ${msg}`)
@@ -85,6 +89,16 @@ assert(payload.skills.find((s) => s.name === 'gamma-demand').categoryId === 'pro
 assert(payload.skills.find((s) => s.name === 'epsilon-dev').categoryId === 'dev', 'plugin/cordis words map to dev')
 assert(payload.skills.every((s) => typeof s.categoryId === 'string'), 'every entry is categorised')
 assert(!('cwd' in payload), 'payload carries no working directory')
+
+// admission gate: unauthenticated request must not reach the data
+const original = ctx.connection.requestRejection
+ctx.connection.requestRejection = () => 401
+const denied = await call()
+assert(denied.code === 401 && denied.body === 'unauthorized', 'unadmitted request is rejected with 401')
+ctx.connection.requestRejection = () => 403
+const forbidden = await call()
+assert(forbidden.code === 403, 'cross-origin/host mismatch is rejected with 403')
+ctx.connection.requestRejection = original
 
 // custom category override
 const captured2 = {}

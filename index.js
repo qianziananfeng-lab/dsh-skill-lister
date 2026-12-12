@@ -10,7 +10,7 @@
  * @module @local/skill-lister
  */
 export const name = 'skill-lister'
-export const inject = ['commands', 'skills', 'workingDirectory', 'webServer', 'agents']
+export const inject = ['commands', 'skills', 'workingDirectory', 'webServer', 'agents', 'connection']
 
 export const ROUTE = '/plugins/skill-lister/skills'
 export const PANEL_ID = 'skill-lister'
@@ -222,6 +222,15 @@ function registerRoute(ctx, config) {
     kind: 'exact',
     path: ROUTE,
     handler: async (req, res) => {
+      // Admission first: a plugin route is not part of the /api bridge, so the Host/Origin
+      // fence and the owner cookie have to be applied here or the route is open to any local
+      // page. `requestRejection` returns 403/401, or undefined for an admitted peer.
+      const rejection = ctx.connection.requestRejection(req)
+      if (rejection !== undefined) {
+        res.writeHead(rejection, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
+        res.end(rejection === 401 ? 'unauthorized' : 'forbidden')
+        return
+      }
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         res.writeHead(405, { allow: 'GET, HEAD' })
         res.end()

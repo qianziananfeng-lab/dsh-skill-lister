@@ -52,6 +52,10 @@ Everything is optional. Add a `config` block to the patch row (or set it in the 
 
 Categories are otherwise derived from each skill's name and description with an ordered keyword rule set. The built-in buckets are **设计与原型 / 计算与求解 / 需求与决策 / 办公文档 / 研发与插件**, with an 「其他」 catch-all last.
 
+## Access control
+
+The panel's JSON route is a plugin route, not an `/api` bridge route, so it applies the Harness admission check itself: `ctx.connection.requestRejection(req)` before reading anything. Untrusted hosts and cross-site origins get 403; a trusted host without the owner cookie gets 401. The plugin requires the `connection` service in `inject`, so a Harness without it leaves the plugin inactive rather than serving the route unguarded.
+
 ## How it reads skills
 
 The panel's data route (`GET /plugins/skill-lister/skills`) calls `ctx.skills.list()` with a root agent's scope. That detail matters: the filesystem skill provider is mounted on agent scopes, so a scope-less lookup returns only the bundled skills and silently hides everything the user installed. Root agents are preferred over subagents, which may run a narrower preset.

@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-lister",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "type": "module",
   "description": "Browse, search and launch the skills installed on a DeepSeek Harness profile — sidebar panel, /skills command, one-click new chat.",
   "keywords": [
@@ -12,6 +12,9 @@
     "plugin"
   ],
   "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.1-rc.4"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/qianziananfeng-lab/dsh-skill-lister.git"
